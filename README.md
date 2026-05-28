@@ -1,21 +1,31 @@
 # Token Voting
 
-Option A is a governance-style voting dApp where participants cast weighted votes by committing ERC-20 tokens. The candidate with the highest accumulated token weight wins.
+Token Voting is a simple blockchain voting app where each vote is weighted by ERC-20 tokens instead of a single person having one vote. The candidate with the most committed tokens wins.
 
-This is a simplified version of token-weighted governance, the mechanism used by protocols like Uniswap, Compound, Aave, and MakerDAO for on-chain decisions.
+This project is meant to demonstrate a basic token-based governance flow. A voter must approve the contract to spend tokens on their behalf, then call the voting function to commit those tokens to one candidate.
 
-## How It Works
+## What This Project Does
 
-The owner deploys the voting contract and passes the address of an existing ERC-20 token. The owner adds candidates. To vote, a participant first calls `approve` on the token contract to authorise the voting contract to spend some of their tokens, then calls `vote()` — which pulls the approved tokens into the voting contract and records the weight. When the owner closes voting, the winner is the candidate with the highest accumulated token weight.
+The contract owner deploys the voting contract with the address of an ERC-20 token. After deployment, the owner can add candidates with a name and description while voting is open. Voters choose one candidate and lock in a token amount as their vote weight.
 
-## Prerequisite
+When voting ends, the owner closes the election and the contract records the winning candidate based on the highest total token weight.
 
-This option requires a deployed ERC-20 contract from Day 6. Pass that contract's address to the voting contract constructor. If you cannot find it, check your Remix history, or deploy a fresh token from your Day 5 code first.
+## How To Use It
 
-## Contract
+1. Deploy or use an existing ERC-20 token.
+2. Deploy `TokenVoting.sol` and pass the token address into the constructor.
+3. Add the candidates you want to appear in the vote.
+4. Before voting, a user must call `approve()` on the token contract to allow the voting contract to spend the chosen amount.
+5. The user then calls `vote(candidateId, amount)` to cast their weighted vote.
+6. The owner calls `closeVoting()` when the election should end.
 
-`TokenVoting.sol` accepts an ERC-20 token address at deployment, lets the owner add candidates while voting is open, and lets token holders vote by committing tokens to one candidate. Each address may vote only once. The owner can close voting and the winner is the candidate with the highest accumulated token weight.
+## Important Notes
 
-## Notes
+The contract is reusable. Anyone can deploy their own ERC-20 token, deploy a fresh instance of the voting contract with that token address, and use the same pattern for a different election.
 
-Anyone can change the token address in the contract deployment and redeploy their own version to use this voting architecture with a different ERC-20 token.
+Each wallet can vote only once, and the vote weight is equal to the number of tokens committed.
+
+## Files In This Repo
+
+- `TokenVoting.sol`: the Solidity voting contract
+- `voting-dapp.html`: a simple frontend for interacting with the contract
