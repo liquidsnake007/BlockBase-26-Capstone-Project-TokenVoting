@@ -29,3 +29,4 @@ Each wallet can vote only once, and the vote weight is equal to the number of to
 
 - `TokenVoting.sol`: the Solidity voting contract
 - `voting-dapp.html`: a simple frontend for interacting with the contract
+- `ERC20.sol`: a sample ERC-20 token used for testing and demos
